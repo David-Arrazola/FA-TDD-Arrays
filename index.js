@@ -10,7 +10,7 @@
  * getFirst([true,false,true]); // true
  */
 export function getFirst(array) {
-  // TODO
+  return array[0];
 }
 
 /**
@@ -25,7 +25,7 @@ export function getFirst(array) {
  * getLast([true,false,true]); // true
  */
 export function getLast(array) {
-  // TODO
+  return array[array.length - 1];
 }
 
 /**
@@ -42,7 +42,13 @@ export function getLast(array) {
  * getFirstLast([42]); // [42]
  */
 export function getFirstLast(array) {
-  // TODO
+  const newArr =
+    array.length === 0
+      ? []
+      : array.length === 1
+        ? array
+        : [getFirst(array), getLast(array)];
+  return newArr;
 }
 
 /**
@@ -59,7 +65,7 @@ export function getFirstLast(array) {
  * sharesFirstLetter("cat", "dog"); // false
  */
 export function sharesFirstLetter(str1, str2) {
-  // TODO
+  return str1 === `` && str2 === `` ? false : str1[0] === str2[0];
 }
 
 /**
@@ -74,7 +80,11 @@ export function sharesFirstLetter(str1, str2) {
  * quintuple([]); // []
  */
 export function quintuple(numbers) {
-  // TODO
+  return numbers.map(multiplyByFive);
+}
+
+function multiplyByFive(arrayItem) {
+  return arrayItem * 5;
 }
 
 /**
@@ -95,7 +105,11 @@ export function quintuple(numbers) {
  * pluralize([]); // []
  */
 export function pluralize(words) {
-  // TODO
+  return words.map(addPlural);
+}
+
+function addPlural(word) {
+  return word[word.length - 1] === `s` ? word + `es` : word + `s`;
 }
 
 /**
@@ -112,7 +126,11 @@ export function pluralize(words) {
  * countAttendance([]); // 0
  */
 export function countAttendance(attendance) {
-  // TODO
+  let count = 0;
+  for (const student of attendance) {
+    count = student === true ? count + 1 : count + 0;
+  }
+  return count;
 }
 
 /**
@@ -128,7 +146,14 @@ export function countAttendance(attendance) {
  * getLongestWord(["a", "ab", "abc"]); // "abc"
  */
 export function getLongestWord(sentence) {
-  // TODO
+  if (sentence.length === 0) {
+    return null;
+  }
+  let longestWord = sentence[0];
+  for (const currWord of sentence) {
+    longestWord = currWord.length > longestWord.length ? currWord : longestWord;
+  }
+  return longestWord;
 }
 
 /**
