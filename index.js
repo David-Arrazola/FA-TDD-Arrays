@@ -170,7 +170,11 @@ export function getLongestWord(sentence) {
  * findSong([], "Midnight Drive"); // -1
  */
 export function findSong(playlist, song) {
-  // TODO
+  let songIndex = -1;
+  for (let i = 0; i < playlist.length; i++) {
+    songIndex = playlist[i] === song ? i : songIndex;
+  }
+  return songIndex;
 }
 
 /**
@@ -187,5 +191,11 @@ export function findSong(playlist, song) {
  * findSpy([["tree","lamp"],["pigeon","guard"]]); // null
  */
 export function findSpy(map) {
-  // TODO
+  let spyLocation = null;
+  for (let i = 0; i < map.length; i++) {
+    for (let j = 0; j < map[i].length; j++) {
+      spyLocation = map[i][j] === `spy` ? [i, j] : spyLocation;
+    }
+  }
+  return spyLocation;
 }
